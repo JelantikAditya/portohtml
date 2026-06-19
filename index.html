@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta -->
+  <title>I Gusti Agung Jelantik Aditya Baskara — Front-End &amp; Back-End Developer</title>
+  <meta name="description" content="Portfolio of I Gusti Agung Jelantik Aditya Baskara — an Information Technology student & full-stack web developer building fast, accessible web experiences from front to back." />
+  <meta name="author" content="I Gusti Agung Jelantik Aditya Baskara" />
+  <meta name="theme-color" content="#0A0A14" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="I Gusti Agung Jelantik Aditya Baskara — Full-stack Developer" />
+  <meta property="og:description" content="I build fast, accessible web experiences from front to back." />
+  <meta property="og:image" content="assets/images/og-cover.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="I Gusti Agung Jelantik Aditya Baskara — Full-stack Developer" />
+  <meta name="twitter:description" content="I build fast, accessible web experiences from front to back." />
+
+  <!-- Favicon (inline SVG, gradient monogram) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C3AED'/%3E%3Cstop offset='0.5' stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%23F472B6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%230A0A14'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='52' font-weight='700' fill='url(%23g)' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: "#0A0A14",
+            surface: "#12121F",
+            "surface-2": "#1B1B2F",
+            violet: "#7C3AED",
+            cyan: "#22D3EE",
+            pink: "#F472B6",
+            amber: "#FBBF24",
+            starlight: "#F8FAFC",
+            nebula: "#94A3B8",
+            hairline: "#2A2A3F",
+          },
+          fontFamily: {
+            display: ["'Space Grotesk'", "sans-serif"],
+            body: ["'Inter'", "sans-serif"],
+            mono: ["'JetBrains Mono'", "monospace"],
+          },
+          backgroundImage: {
+            "gradient-aurora": "linear-gradient(120deg,#7C3AED 0%,#22D3EE 50%,#F472B6 100%)",
+            "gradient-cosmic": "linear-gradient(135deg,#7C3AED 0%,#22D3EE 100%)",
+            "gradient-plasma": "linear-gradient(120deg,#F472B6 0%,#FBBF24 100%)",
+          },
+          boxShadow: {
+            glow: "0 0 40px -8px rgba(124,58,237,0.55)",
+            "glow-cyan": "0 0 40px -8px rgba(34,211,238,0.55)",
+          },
+          keyframes: {
+            "fade-up": {
+              "0%": { opacity: "0", transform: "translateY(24px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            },
+            "gradient-shift": {
+              "0%,100%": { backgroundPosition: "0% 50%" },
+              "50%": { backgroundPosition: "100% 50%" },
+            },
+            float: {
+              "0%,100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(-12px)" },
+            },
+          },
+          animation: {
+            "fade-up": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) forwards",
+            "gradient-shift": "gradient-shift 18s ease infinite",
+            float: "float 6s ease-in-out infinite",
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-void text-starlight font-body antialiased selection:bg-violet/40 selection:text-white">
+
+  <!-- Global ambient background (shared by every section) -->
+  <div id="bg-ambient" aria-hidden="true">
+    <div class="orb orb-violet animate-float" style="top:8%;left:6%"></div>
+    <div class="orb orb-cyan animate-float" style="top:55%;right:8%;animation-delay:-2s"></div>
+    <div class="orb orb-pink animate-float" style="top:120%;left:30%;animation-delay:-4s"></div>
+    <div class="orb orb-violet animate-float" style="top:210%;right:18%;animation-delay:-3s"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 z-[60] h-[3px] w-0 bg-gradient-aurora"></div>
+
+  <!-- Custom cursor (hidden on touch) -->
+  <div id="cursor-dot" class="cursor-el"></div>
+  <div id="cursor-ring" class="cursor-el"></div>
+
+  <!-- Skip link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-sm focus:ring-2 focus:ring-cyan">Skip to content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Primary">
+      <a href="#home" class="group flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-surface-2 font-mono text-gradient ring-1 ring-hairline">A</span>
+        <span class="hidden sm:inline">Aditya<span class="text-gradient">.</span></span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-1 md:flex">
+        <li><a class="nav-link" href="#home" data-section="home">Home</a></li>
+        <li><a class="nav-link" href="#about" data-section="about">About</a></li>
+        <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+        <li><a class="nav-link" href="#experience" data-section="experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="assets/cv/CV_Aditya_Baskara.pdf" download
+           class="rounded-full bg-gradient-aurora bg-[length:200%_200%] px-5 py-2 text-sm font-medium text-white shadow-glow transition hover:bg-[position:100%_50%]">
+          Download CV
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="relative z-50 grid h-10 w-10 place-items-center rounded-lg ring-1 ring-hairline md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 hidden flex-col items-center justify-center gap-2 bg-void/95 backdrop-blur-xl md:hidden">
+    <a class="mobile-link" href="#home">Home</a>
+    <a class="mobile-link" href="#about">About</a>
+    <a class="mobile-link" href="#projects">Projects</a>
+    <a class="mobile-link" href="#experience">Experience</a>
+    <a class="mobile-link" href="#contact">Contact</a>
+    <a href="assets/cv/CV_Aditya_Baskara.pdf" download class="mt-6 rounded-full bg-gradient-aurora px-7 py-3 font-medium text-white shadow-glow">Download CV</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="home" class="relative flex min-h-screen items-center">
+      <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-32 lg:grid-cols-2 lg:gap-8">
+
+        <!-- left: intro -->
+        <div>
+          <p class="hero-stagger inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface/50 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-cyan backdrop-blur" style="--d:150ms">
+            <span class="status-dot"></span> Available for Internship
+          </p>
+
+          <p class="hero-stagger mt-6 font-mono text-sm text-nebula" style="--d:250ms">Hi, my name is</p>
+
+          <h1 class="hero-stagger mt-2 font-display text-[clamp(2.25rem,5.5vw,4rem)] font-bold leading-[1.05]" style="--d:300ms">
+            <span class="text-gradient">I Gusti Agung Jelantik</span><br class="hidden sm:block" />
+            <span class="text-gradient">Aditya Baskara</span>
+          </h1>
+
+          <p class="hero-stagger mt-4 font-display text-xl font-medium text-starlight sm:text-2xl" style="--d:500ms">
+            Front-End <span class="text-cyan">&amp;</span> Back-End Developer
+          </p>
+
+          <blockquote class="hero-stagger mt-6 max-w-xl border-l-2 border-cyan/60 pl-4 text-lg italic leading-relaxed text-nebula" style="--d:650ms">
+            “I build fast, accessible web experiences from front to back — turning ideas into clean,
+            reliable code, one commit at a time.”
+          </blockquote>
+
+          <div class="hero-stagger mt-9 flex flex-wrap items-center gap-4" style="--d:800ms">
+            <a href="#projects" class="btn-magnetic rounded-full bg-gradient-aurora bg-[length:200%_200%] px-7 py-3 font-medium text-white shadow-glow transition hover:bg-[position:100%_50%]">
+              View Projects
+            </a>
+            <a href="assets/cv/CV_Aditya_Baskara.pdf" download class="btn-ghost rounded-full px-7 py-3 font-medium text-starlight">
+              Download CV
+            </a>
+          </div>
+
+          <!-- Social quick links -->
+          <ul class="hero-stagger mt-10 flex items-center gap-5" style="--d:950ms">
+            <li><a class="social-icon" href="https://github.com/JelantikAditya" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path d="M12 .5A11.5 11.5 0 0 0 .5 12 11.5 11.5 0 0 0 8.36 23c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a></li>
+            <li><a class="social-icon" href="mailto:adityabaskara698@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a></li>
+          </ul>
+        </div>
+
+        <!-- right: interactive jellyfish -->
+        <div class="hero-stagger flex justify-center lg:justify-end" style="--d:700ms">
+          <div id="jelly-wrap" class="jelly-wrap">
+            <canvas id="jellyfish" class="jelly-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- scroll indicator -->
+      <a href="#about" id="scroll-indicator" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-nebula" aria-label="Scroll down">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT + SKILLS ============ -->
+    <section id="about" class="section-pad relative mx-auto max-w-6xl px-6">
+      <p class="eyebrow" data-reveal>// 01. About Me</p>
+      <h2 class="section-title" data-reveal>Who I am</h2>
+
+      <div class="mt-12 grid gap-12 lg:grid-cols-5 lg:gap-16">
+        <!-- text -->
+        <div class="lg:col-span-3" data-reveal>
+          <p class="text-lg leading-relaxed text-nebula">
+            I'm an <span class="text-starlight">Information Technology student at Telkom University Jakarta</span>
+            with a strong interest in web development — specializing in both front-end and back-end.
+          </p>
+          <p class="mt-5 text-lg leading-relaxed text-nebula">
+            I'm experienced in building web applications including UI development, RESTful APIs, and database
+            management. I'm proficient in HTML, CSS, JavaScript, Node.js, and PHP, and I'm passionate about
+            creating efficient and user-friendly applications — eager to grow as a developer intern in a
+            collaborative environment.
+          </p>
+
+          <!-- stats -->
+          <div class="mt-10 grid grid-cols-3 gap-4">
+            <div class="stat-card" data-reveal>
+              <div class="stat-num font-mono text-3xl font-bold text-gradient" data-count="3.86" data-decimals="2">0</div>
+              <div class="mt-1 text-xs uppercase tracking-wide text-nebula">GPA / 4.00</div>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="stat-num font-mono text-3xl font-bold text-gradient" data-count="4">0</div>
+              <div class="mt-1 text-xs uppercase tracking-wide text-nebula">Projects Built</div>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="stat-num font-mono text-3xl font-bold text-gradient" data-count="3" data-suffix="+">0</div>
+              <div class="mt-1 text-xs uppercase tracking-wide text-nebula">Years Coding</div>
+            </div>
+          </div>
+
+          <a href="assets/cv/CV_Aditya_Baskara.pdf" download class="btn-ghost mt-9 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <!-- skills -->
+        <div class="lg:col-span-2" data-reveal>
+          <div class="rounded-2xl border border-white/10 bg-surface/60 p-6 backdrop-blur">
+            <div class="space-y-6">
+              <div>
+                <h3 class="mb-3 font-mono text-xs uppercase tracking-[0.15em] text-cyan">Languages</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge">JavaScript</span>
+                  <span class="badge">PHP</span>
+                  <span class="badge">HTML</span>
+                  <span class="badge">CSS</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="mb-3 font-mono text-xs uppercase tracking-[0.15em] text-pink">Backend</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge">Node.js</span>
+                  <span class="badge">Express.js</span>
+                  <span class="badge">Laravel</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="mb-3 font-mono text-xs uppercase tracking-[0.15em] text-violet">Databases</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge">PostgreSQL</span>
+                  <span class="badge">MySQL</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="mb-3 font-mono text-xs uppercase tracking-[0.15em] text-amber">Tools</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge">Git</span>
+                  <span class="badge">GitHub</span>
+                  <span class="badge">REST API</span>
+                  <span class="badge">Postman</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section-pad relative mx-auto max-w-6xl px-6">
+      <p class="eyebrow" data-reveal>// 02. Work</p>
+      <h2 class="section-title" data-reveal>Selected Projects</h2>
+
+      <!-- filters -->
+      <div class="mt-8 flex flex-wrap gap-2" data-reveal>
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="fullstack">Full-stack</button>
+        <button class="filter-btn" data-filter="frontend">Frontend</button>
+        <button class="filter-btn" data-filter="backend">Backend</button>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- PinjamAja (featured) -->
+        <article class="project-card tilt md:col-span-2 lg:col-span-2" data-reveal data-category="fullstack">
+          <div class="card-glow"></div>
+          <div class="relative z-10 flex h-full flex-col">
+            <div class="project-thumb">
+              <img src="assets/images/pinjamaja.jpeg" alt="PinjamAja — peer-to-peer item rental platform landing page" class="thumb-img" loading="lazy" />
+              <span class="featured-tag">Featured</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-semibold">PinjamAja</h3>
+                <span class="font-mono text-xs text-nebula">Jan 2026</span>
+              </div>
+              <p class="mt-3 flex-1 text-nebula">
+                A web-based platform for renting and lending items to support a sharing economy.
+                Built responsive UIs, RESTful APIs with Node.js &amp; Express, JWT authentication &amp;
+                authorization, with MySQL data management — developed collaboratively using Git.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span>
+                <span class="badge">Node.js</span><span class="badge">Express</span><span class="badge">JWT</span><span class="badge">MySQL</span>
+              </div>
+              <div class="mt-5 flex gap-4">
+                <a href="https://github.com/JelantikAditya" target="_blank" rel="noopener" class="card-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.94c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- GudangGo -->
+        <article class="project-card tilt" data-reveal data-category="backend">
+          <div class="card-glow"></div>
+          <div class="relative z-10 flex h-full flex-col">
+            <div class="project-thumb">
+              <img src="assets/images/gudango.png" alt="GudangGo — warehouse management system login screen" class="thumb-img" loading="lazy" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-semibold">GudangGo</h3>
+                <span class="font-mono text-xs text-nebula">Sep 2025</span>
+              </div>
+              <p class="mt-3 flex-1 text-nebula">
+                A warehouse management system for inventory and order management. Built with Laravel
+                &amp; MySQL — featuring product management, stock tracking, order processing, and
+                efficient, scalable database schemas.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="badge">Laravel</span><span class="badge">PHP</span><span class="badge">MySQL</span>
+              </div>
+              <div class="mt-5 flex gap-4">
+                <a href="https://github.com/JelantikAditya" target="_blank" rel="noopener" class="card-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.94c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EcoBikeCoffee -->
+        <article class="project-card tilt" data-reveal data-category="frontend">
+          <div class="card-glow"></div>
+          <div class="relative z-10 flex h-full flex-col">
+            <div class="project-thumb">
+              <img src="assets/images/ecobikecoffeebali.com.png" alt="EcoBikeCoffee — F&amp;B business WordPress website" class="thumb-img" loading="lazy" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-semibold">EcoBikeCoffee</h3>
+                <span class="font-mono text-xs text-nebula">2025–26</span>
+              </div>
+              <p class="mt-3 flex-1 text-nebula">
+                Managed and developed the digital presence of a small-scale F&amp;B business on WordPress.
+                Designed and maintained online content to promote products, strengthen branding, and improve
+                customer engagement.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="badge">WordPress</span><span class="badge">CSS</span><span class="badge">Branding</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE / TIMELINE ============ -->
+    <section id="experience" class="section-pad relative mx-auto max-w-6xl px-6">
+      <p class="eyebrow" data-reveal>// 03. Journey</p>
+      <h2 class="section-title" data-reveal>Experience &amp; Education</h2>
+
+      <div class="relative mt-12 pl-8 sm:pl-0">
+        <!-- vertical line -->
+        <div class="timeline-line"></div>
+
+        <!-- Academic Projects -->
+        <div class="timeline-item" data-reveal data-type="work">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-semibold">Academic Projects <span class="text-nebula">— University</span></h3>
+              <span class="font-mono text-xs text-cyan">Sep 2023 — Present</span>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-nebula">
+              <li>Involved in multiple major academic projects in web and system development.</li>
+              <li>Built web applications: UI implementation, backend logic, and database management.</li>
+              <li>Collaborated in teams to design, develop, and present project outcomes.</li>
+              <li>Applied RESTful API development, authentication, and system design in real projects.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EcoBikeCoffee -->
+        <div class="timeline-item" data-reveal data-type="work">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-semibold">EcoBikeCoffee <span class="text-nebula">— WordPress Management</span></h3>
+              <span class="font-mono text-xs text-cyan">Jan 2025 — Feb 2026</span>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-nebula">
+              <li>Managed and developed a small-scale F&amp;B business — daily operations &amp; digital presence.</li>
+              <li>Designed and maintained online content to promote products and improve engagement.</li>
+              <li>Used digital tools to support branding, marketing, and customer interaction.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="timeline-item" data-reveal data-type="edu">
+          <div class="timeline-node node-edu"></div>
+          <div class="timeline-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-semibold">Telkom University Jakarta</h3>
+              <span class="font-mono text-xs text-pink">Expected 2027</span>
+            </div>
+            <p class="mt-1 text-sm text-nebula">Bachelor of Information Technology</p>
+            <ul class="mt-3 space-y-1.5 text-nebula">
+              <li>GPA: <span class="text-starlight">3.86 / 4.00</span></li>
+              <li>Focus on web development, RESTful APIs, databases, and system design.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-pad relative">
+      <div class="relative z-10 mx-auto max-w-4xl px-6">
+        <p class="eyebrow text-center" data-reveal>// 04. Contact</p>
+        <h2 class="section-title text-center" data-reveal>Let's build something</h2>
+        <p class="mx-auto mt-4 max-w-xl text-center text-nebula" data-reveal>
+          Open to internship opportunities and collaboration. Drop me a message — I'll get back to you soon.
+        </p>
+
+        <form id="contact-form" class="mt-12 grid gap-5" data-reveal novalidate>
+          <!-- honeypot -->
+          <input type="text" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name" />
+              <p class="error-msg" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+              <p class="error-msg" data-error-for="email"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or opportunity..."></textarea>
+            <p class="error-msg" data-error-for="message"></p>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-magnetic mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-aurora bg-[length:200%_200%] px-8 py-3.5 font-medium text-white shadow-glow transition hover:bg-[position:100%_50%] disabled:opacity-60">
+            <span class="btn-label">Send Message</span>
+            <svg class="spinner hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"/></svg>
+          </button>
+
+          <p id="form-status" class="text-center text-sm" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- social -->
+        <div class="mt-14 flex flex-wrap items-center justify-center gap-6" data-reveal>
+          <a class="social-icon-lg" href="https://github.com/JelantikAditya" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.94c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="social-icon-lg" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="social-icon-lg" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="social-icon-lg" href="mailto:adityabaskara698@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-hairline">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+      <p class="font-mono text-sm text-nebula">© <span id="year"></span> Aditya Baskara. Built with HTML, CSS &amp; JS.</p>
+      <ul class="flex items-center gap-5 text-sm text-nebula">
+        <li><a class="hover:text-cyan" href="#home">Home</a></li>
+        <li><a class="hover:text-cyan" href="#projects">Projects</a></li>
+        <li><a class="hover:text-cyan" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-40 grid h-12 w-12 translate-y-4 place-items-center rounded-full bg-surface-2 text-cyan opacity-0 ring-1 ring-hairline shadow-glow transition-all hover:bg-surface" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/jellyfish.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>
