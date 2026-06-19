@@ -26,30 +26,37 @@
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   /* ---------- sizing ---------- */
+  // The canvas now fills the whole hero section, so it is no longer square.
   let W = 0, H = 0, R = 60, dpr = 1;
   function resize() {
     const rect = wrap.getBoundingClientRect();
-    const size = Math.max(220, Math.min(rect.width, rect.height) || 360);
+    W = Math.max(240, rect.width || 360);
+    H = Math.max(240, rect.height || 360);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = size;
-    H = size;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = W * 0.15; // bell radius scales with canvas
+    // bell radius scales with the smaller dimension, with sane bounds
+    R = clamp(Math.min(W, H) * 0.11, 46, 90);
   }
 
   /* ---------- state ---------- */
   const jelly = { x: 0, y: 0, vx: 0, vy: 0 };
   let t = 0;
-  // random phase seeds so the wander never repeats exactly
+  // random phase seeds so the drift never repeats exactly
   const seed = { a: Math.random() * 100, b: Math.random() * 100 };
 
+  // pointer / drag interaction (grab the jelly with the left mouse button)
+  const pointer = { x: 0, y: 0 };
+  let dragging = false;
+  const grabRadius = () => R * 1.7;
+
   function initPos() {
-    jelly.x = W / 2;
-    jelly.y = H * 0.48;
+    // start over on the right, clear of the hero text
+    jelly.x = W * (W > H ? 0.72 : 0.5);
+    jelly.y = H * 0.45;
     jelly.vx = 0;
     jelly.vy = 0;
   }
@@ -187,36 +194,41 @@
   }
 
   /* ---------- main render ---------- */
-  // Natural locomotion: the bell contraction provides a propulsion impulse
-  // (jet) mostly upward, then the body glides and gently sinks — producing
-  // the characteristic bob-and-drift of a real jellyfish.
+  // Weightless floating ("mengambang"): no propulsion jet. The body drifts on
+  // layered slow sine currents and gives a tiny soft lift on each bell pulse,
+  // so it hangs and sways in the water rather than darting around. When the
+  // user grabs it with the mouse it eases toward the cursor instead.
   function update() {
-    const phase = t * PULSE_SPEED;
-    // contraction peaks as the bell snaps closed
-    const contraction = Math.max(0, -Math.cos(phase));
-
-    // slow organic heading: upward, swaying side to side over time
-    const wander =
-      Math.sin(t * 0.27 + seed.a) * 0.55 +
-      Math.sin(t * 0.11 + seed.b) * 0.33;
-    const heading = -Math.PI / 2 + wander; // -90° = up
-
-    // jet thrust on contraction
-    const thrust = contraction * contraction * 0.9;
-    jelly.vx += Math.cos(heading) * thrust;
-    jelly.vy += Math.sin(heading) * thrust;
-    jelly.vy += 0.05; // buoyant sink while gliding
-
-    // water drag
-    jelly.vx *= 0.94;
-    jelly.vy *= 0.94;
+    if (dragging) {
+      // spring toward the pointer, heavily damped for a soft, watery follow
+      jelly.vx += (pointer.x - jelly.x) * 0.16;
+      jelly.vy += (pointer.y - jelly.y) * 0.16;
+      jelly.vx *= 0.72;
+      jelly.vy *= 0.72;
+    } else {
+      // gentle drifting currents (two layered sines per axis)
+      const ax =
+        Math.sin(t * 0.30 + seed.a) * 0.045 +
+        Math.sin(t * 0.13 + seed.b) * 0.028;
+      const ay =
+        Math.cos(t * 0.23 + seed.b) * 0.040 +
+        Math.sin(t * 0.10 + seed.a) * 0.022;
+      // a faint pulse-synced lift so the bob feels alive but stays subtle
+      const phase = t * PULSE_SPEED;
+      const lift = Math.max(0, -Math.cos(phase)) * -0.05;
+      jelly.vx += ax;
+      jelly.vy += ay + lift;
+      // buoyancy drag — settles back to a near-neutral float, no sinking
+      jelly.vx *= 0.93;
+      jelly.vy *= 0.93;
+    }
 
     // soft boundaries keep it within the stage
     const m = R * 1.4;
     if (jelly.x < m) jelly.vx += (m - jelly.x) * 0.012;
     if (jelly.x > W - m) jelly.vx -= (jelly.x - (W - m)) * 0.012;
-    if (jelly.y < m * 1.05) jelly.vy += (m * 1.05 - jelly.y) * 0.012;
-    if (jelly.y > H - m) jelly.vy -= (jelly.y - (H - m)) * 0.014;
+    if (jelly.y < m) jelly.vy += (m - jelly.y) * 0.012;
+    if (jelly.y > H - m) jelly.vy -= (jelly.y - (H - m)) * 0.012;
 
     jelly.x += jelly.vx;
     jelly.y += jelly.vy;
@@ -276,6 +288,54 @@
       frame();
     }
   }
+
+  /* ---------- drag interaction (left mouse button) ----------
+     The wrap is pointer-events:none so page clicks/links keep working; we
+     listen on the hero section and only grab when the press lands on the
+     jelly itself. */
+  const host = wrap.parentElement;
+
+  function toLocal(e) {
+    const rect = wrap.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+  }
+  function nearJelly() {
+    return Math.hypot(pointer.x - jelly.x, pointer.y - jelly.y) <= grabRadius();
+  }
+
+  host.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return; // left button only
+    toLocal(e);
+    if (!nearJelly()) return; // let the click pass through to the page
+    dragging = true;
+    host.style.cursor = "grabbing";
+    e.preventDefault(); // avoid text selection while dragging
+    // reduced-motion users get no loop; spin one up so the drag is visible
+    if (reduceMotion && rafId === null) frame();
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    toLocal(e);
+    if (dragging) return;
+    host.style.cursor = nearJelly() ? "grab" : "";
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    host.style.cursor = "";
+    // reduced-motion: settle the body, draw one frame, then stop the loop
+    if (reduceMotion && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      jelly.vx = 0;
+      jelly.vy = 0;
+      render();
+    }
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
   /* re-fit on resize (debounced) */
   let resizeTimer = null;

@@ -7,7 +7,7 @@
   "use strict";
 
   // 🔑 Get a free access key at https://web3forms.com (takes 1 minute)
-  const WEB3FORMS_KEY = "YOUR_ACCESS_KEY_HERE";
+  const WEB3FORMS_KEY = "a3993d3d-fb58-4621-a1cc-c78ead09dc04";
 
   const form = document.getElementById("contact-form");
   if (!form) return;

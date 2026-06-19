@@ -207,28 +207,21 @@ body { cursor: auto; }
    HERO — INTERACTIVE JELLYFISH (canvas)
    ============================================================ */
 .jelly-wrap {
-  position: relative;
-  width: min(460px, 88vw);
-  aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-}
-/* soft ambient glow behind the jellyfish */
-.jelly-wrap::before {
-  content: "";
   position: absolute;
-  inset: 12%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.22), rgba(34, 211, 238, 0.12) 45%, transparent 70%);
-  filter: blur(30px);
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  /* clicks fall through to the page; the section handles drag itself */
   pointer-events: none;
 }
 .jelly-canvas {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
   width: 100%;
   height: 100%;
-  cursor: crosshair;
 }
 
 /* hero entrance stagger */

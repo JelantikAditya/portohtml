@@ -155,7 +155,13 @@
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section id="home" class="relative flex min-h-screen items-center">
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden">
+
+      <!-- interactive jellyfish — fills the whole hero, drag it with left mouse -->
+      <div id="jelly-wrap" class="jelly-wrap">
+        <canvas id="jellyfish" class="jelly-canvas" aria-hidden="true"></canvas>
+      </div>
+
       <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-32 lg:grid-cols-2 lg:gap-8">
 
         <!-- left: intro -->
@@ -203,12 +209,6 @@
           </ul>
         </div>
 
-        <!-- right: interactive jellyfish -->
-        <div class="hero-stagger flex justify-center lg:justify-end" style="--d:700ms">
-          <div id="jelly-wrap" class="jelly-wrap">
-            <canvas id="jellyfish" class="jelly-canvas" aria-hidden="true"></canvas>
-          </div>
-        </div>
       </div>
 
       <!-- scroll indicator -->
